@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网页设计学习情况调查</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .box {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        
+        h2 {
+            color: #3498db;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+        
+        .radio-group, .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .radio-item, .checkbox-item {
+            display: flex;
+            align-items: center;
+        }
+        
+        .radio-item input, .checkbox-item input {
+            width: auto;
+            margin-right: 8px;
+        }
+        
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-reset {
+            background: #e74c3c;
+            color: white;
+        }
+        
+        .btn-reset:hover {
+            background: #c0392b;
+        }
+        
+        .btn-submit {
+            background: #2ecc71;
+            color: white;
+        }
+        
+        .btn-submit:hover {
+            background: #27ae60;
+        }
+        
+        .btn-login {
+            background: #3498db;
+            color: white;
+        }
+        
+        .btn-login:hover {
+            background: #2980b9;
+        }
+        
+        .btn-switch {
+            background: #f8f9fa;
+            color: #3498db;
+            border: 1px solid #3498db;
+        }
+        
+        .btn-switch:hover {
+            background: #e9ecef;
+        }
+        
+        .page {
+            display: none;
+        }
+        
+        .active {
+            display: block;
+        }
+        
+        .history {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .history-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+        }
+        
+        .modal h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .modal p {
+            margin-bottom: 20px;
+            color: #7f8c8d;
+        }
+        
+        .modal button {
+            background: #3498db;
+            color: white;
+        }
+        
+        .user-info {
+            text-align: right;
+            margin-bottom: 15px;
+            color: #7f8c8d;
+        }
+        
+        @media (max-width: 600px) {
+            .box {
+                padding: 20px;
+            }
+            
+            .buttons {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 登录页面 -->
+        <div class="page active" id="login-page">
+            <div class="box">
+                <h2>用户登录</h2>
+                <div class="form-group">
+                    <label>账号</label>
+                    <input type="text" id="login-username" placeholder="请输入账号">
+                </div>
+                <div class="form-group">
+                    <label>密码</label>
+                    <input type="password" id="login-password" placeholder="请输入密码">
+                </div>
+                <button class="btn-login" id="login-btn">登录</button>
+                <div style="text-align: center; margin-top: 20px;">
+                    <button class="btn-switch" id="to-register">没有账号？立即注册</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 注册页面 -->
+        <div class="page" id="register-page">
+            <div class="box">
+                <h2>用户注册</h2>
+                <div class="form-group">
+                    <label>账号</label>
+                    <input type="text" id="reg-username" placeholder="请输入账号">
+                </div>
+                <div class="form-group">
+                    <label>密码</label>
+                    <input type="password" id="reg-password" placeholder="请输入密码">
+                </div>
+                <div class="form-group">
+                    <label>确认密码</label>
+                    <input type="password" id="reg-confirm" placeholder="请再次输入密码">
+                </div>
+                <button class="btn-login" id="register-btn">注册</button>
+                <div style="text-align: center; margin-top: 20px;">
+                    <button class="btn-switch" id="to-login">已有账号？立即登录</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 问卷页面 -->
+        <div class="page" id="survey-page">
+            <div class="user-info" id="user-info">
+                欢迎，<span id="username-display"></span> | <a href="#" id="logout">退出登录</a>
+            </div>
+            <div class="box">
+                <h1>网页设计学习情况调查</h1>
+                
+                <form id="survey-form">
+                    <div class="form-group">
+                        <label>姓名</label>
+                        <input type="text" id="name" placeholder="请输入您的姓名">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>性别</label>
+                        <div class="radio-group">
+                            <div class="radio-item">
+                                <input type="radio" id="male" name="gender" value="男">
+                                <label for="male">男</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="female" name="gender" value="女">
+                                <label for="female">女</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>您对网页设计的掌握程度</label>
+                        <div class="radio-group">
+                            <div class="radio-item">
+                                <input type="radio" id="beginner" name="level" value="初学者">
+                                <label for="beginner">初学者</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="intermediate" name="level" value="中等水平">
+                                <label for="intermediate">中等水平</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="advanced" name="level" value="熟练掌握">
+                                <label for="advanced">熟练掌握</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>您最喜欢的网页设计素材类型</label>
+                        <select id="material">
+                            <option value="">请选择</option>
+                            <option value="图标素材">图标素材</option>
+                            <option value="背景图片">背景图片</option>
+                            <option value="UI组件">UI组件</option>
+                            <option value="动画效果">动画效果</option>
+                            <option value="配色方案">配色方案</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>上传您制作的网页作品</label>
+                        <input type="file" id="work-file" accept=".html,.zip,.rar,.7z">
+                    </div>
+                    
+                    <div class="buttons">
+                        <button type="reset" class="btn-reset">重置</button>
+                        <button type="submit" class="btn-submit">提交问卷</button>
+                    </div>
+                </form>
+                
+                <div class="history" id="history-section">
+                    <h3>上次提交记录</h3>
+                    <div id="history-content">
+                        <p>暂无提交记录</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 提交成功弹窗 -->
+    <div class="modal" id="success-modal">
+        <div class="modal-content">
+            <h3>提交成功！</h3>
+            <p>感谢您参与本次问卷调查</p>
+            <button id="close-modal">确定</button>
+        </div>
+    </div>
+
+    <script>
+        // 页面元素
+        const loginPage = document.getElementById('login-page');
+        const registerPage = document.getElementById('register-page');
+        const surveyPage = document.getElementById('survey-page');
+        const toRegisterBtn = document.getElementById('to-register');
+        const toLoginBtn = document.getElementById('to-login');
+        const loginBtn = document.getElementById('login-btn');
+        const registerBtn = document.getElementById('register-btn');
+        const logoutBtn = document.getElementById('logout');
+        const usernameDisplay = document.getElementById('username-display');
+        const surveyForm = document.getElementById('survey-form');
+        const successModal = document.getElementById('success-modal');
+        const closeModalBtn = document.getElementById('close-modal');
+        const historyContent = document.getElementById('history-content');
+        
+        // 用户数据存储
+        let users = JSON.parse(localStorage.getItem('users')) || {};
+        let currentUser = null;
+        let submissions = JSON.parse(localStorage.getItem('submissions')) || {};
+        
+        // 页面切换
+        toRegisterBtn.addEventListener('click', () => {
+            loginPage.classList.remove('active');
+            registerPage.classList.add('active');
+        });
+        
+        toLoginBtn.addEventListener('click', () => {
+            registerPage.classList.remove('active');
+            loginPage.classList.add('active');
+        });
+        
+        // 登录功能
+        loginBtn.addEventListener('click', () => {
+            const username = document.getElementById('login-username').value;
+            const password = document.getElementById('login-password').value;
+            
+            if (!username || !password) {
+                alert('请输入账号和密码');
+                return;
+            }
+            
+            if (users[username] && users[username] === password) {
+                currentUser = username;
+                usernameDisplay.textContent = username;
+                loginPage.classList.remove('active');
+                surveyPage.classList.add('active');
+                loadSubmissionHistory();
+            } else {
+                alert('账号或密码错误');
+            }
+        });
+        
+        // 注册功能
+        registerBtn.addEventListener('click', () => {
+            const username = document.getElementById('reg-username').value;
+            const password = document.getElementById('reg-password').value;
+            const confirm = document.getElementById('reg-confirm').value;
+            
+            if (!username || !password) {
+                alert('请输入账号和密码');
+                return;
+            }
+            
+            if (password !== confirm) {
+                alert('两次输入的密码不一致');
+                return;
+            }
+            
+            if (users[username]) {
+                alert('该账号已存在');
+                return;
+            }
+            
+            users[username] = password;
+            localStorage.setItem('users', JSON.stringify(users));
+            alert('注册成功，请登录');
+            registerPage.classList.remove('active');
+            loginPage.classList.add('active');
+        });
+        
+        // 退出登录
+        logoutBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            currentUser = null;
+            surveyPage.classList.remove('active');
+            loginPage.classList.add('active');
+            document.getElementById('login-username').value = '';
+            document.getElementById('login-password').value = '';
+        });
+        
+        // 表单提交
+        surveyForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const gender = document.querySelector('input[name="gender"]:checked');
+            const level = document.querySelector('input[name="level"]:checked');
+            const material = document.getElementById('material').value;
+            const file = document.getElementById('work-file').files[0];
+            
+            if (!name || !gender || !level || !material) {
+                alert('请填写所有必填项');
+                return;
+            }
+            
+            // 保存提交记录
+            const submission = {
+                name: name,
+                gender: gender.value,
+                level: level.value,
+                material: material,
+                file: file ? file.name : '未上传文件',
+                timestamp: new Date().toLocaleString()
+            };
+            
+            if (!submissions[currentUser]) {
+                submissions[currentUser] = [];
+            }
+            
+            submissions[currentUser].push(submission);
+            localStorage.setItem('submissions', JSON.stringify(submissions));
+            
+            // 显示成功弹窗
+            successModal.style.display = 'flex';
+            
+            // 更新历史记录
+            loadSubmissionHistory();
+        });
+        
+        // 关闭弹窗
+        closeModalBtn.addEventListener('click', () => {
+            successModal.style.display = 'none';
+        });
+        
+        // 加载提交历史
+        function loadSubmissionHistory() {
+            if (!currentUser || !submissions[currentUser] || submissions[currentUser].length === 0) {
+                historyContent.innerHTML = '<p>暂无提交记录</p>';
+                return;
+            }
+            
+            const lastSubmission = submissions[currentUser][submissions[currentUser].length - 1];
+            historyContent.innerHTML = `
+                <div class="history-item">
+                    <p><strong>姓名:</strong> ${lastSubmission.name}</p>
+                    <p><strong>性别:</strong> ${lastSubmission.gender}</p>
+                    <p><strong>掌握程度:</strong> ${lastSubmission.level}</p>
+                    <p><strong>喜欢的素材:</strong> ${lastSubmission.material}</p>
+                    <p><strong>上传文件:</strong> ${lastSubmission.file}</p>
+                    <p><strong>提交时间:</strong> ${lastSubmission.timestamp}</p>
+                </div>
+            `;
+        }
+        
+        // 检查是否已登录
+        function checkLoginStatus() {
+            // 在实际应用中，这里应该检查登录状态
+            // 这里为了演示，直接显示登录页面
+        }
+        
+        // 初始化
+        checkLoginStatus();
+    </script>
+</body>
+</html>
